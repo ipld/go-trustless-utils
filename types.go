@@ -223,7 +223,7 @@ func (r Request) Etag(order string) string {
 	}
 
 	// Scope: only include if not default (all)
-	if r.Scope != DagScopeAll {
+	if r.Scope != "" && r.Scope != DagScopeAll {
 		h.Write([]byte("\x00scope="))
 		h.Write([]byte(string(r.Scope)))
 	}
