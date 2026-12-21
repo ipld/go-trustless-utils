@@ -485,3 +485,12 @@ func TestIpfsRoots(t *testing.T) {
 func ptr(i int64) *int64 {
 	return &i
 }
+
+func TestEtagEmptyScopeMatchesDefaultAll(t *testing.T) {
+	root := cid.MustParse("bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi")
+	reqEmpty := trustlessutils.Request{Root: root}
+	reqAll := trustlessutils.Request{Root: root, Scope: trustlessutils.DagScopeAll}
+	if reqEmpty.Etag("dfs") != reqAll.Etag("dfs") {
+		t.Fatalf("empty Scope Etag %q != DagScopeAll Etag %q", reqEmpty.Etag("dfs"), reqAll.Etag("dfs"))
+	}
+}
